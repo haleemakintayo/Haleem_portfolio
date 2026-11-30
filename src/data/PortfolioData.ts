@@ -302,21 +302,22 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "visaro",
     title: "Visaro",
-    subtitle: "Commercial Platform & Verification UI (visaro.ng)",
+    subtitle: "Fintech & HR Web Platform (visaro.ng)",
     status: "Production",
     tag: "Commercial",
     role: "Full-Stack Developer",
     timeline: "Dec 2025 - Aug 2026",
     description:
-      "Commercial fintech and HR platform where I built customer onboarding and identity verification components in React and TypeScript.",
+      "Commercial fintech and HR platform where I built customer onboarding flows, operational dashboards, and REST API integrations in React and TypeScript.",
     metrics: [
       { label: "Environment", value: "visaro.ng" },
-      { label: "Core Scope", value: "Onboarding & KYC UI" },
+      { label: "Core Scope", value: "Dashboards & Onboarding" },
       { label: "Core Stack", value: "React + TypeScript" },
     ],
     points: [
-      "Built modular React and Tailwind CSS interfaces for customer onboarding and identity verification workflows.",
-      "Standardized client-server API contracts, defining request schemas and async verification error handling.",
+      "Built customer onboarding, identity verification flows, and operational dashboards in React, TypeScript, and Tailwind CSS.",
+      "Integrated backend REST endpoints across multi-view dashboards, handling data states, filtering, and async error recovery.",
+      "Standardized client-server request and response schemas across verification and dashboard modules.",
     ],
     techStack: ["React", "TypeScript", "JavaScript", "Tailwind CSS", "REST APIs"],
     liveUrl: "https://visaro.ng",
@@ -324,42 +325,47 @@ export const PROJECTS: ProjectItem[] = [
     screenshots: [
       {
         src: visaroImg1,
-        caption: "Visaro Fly Now, Pay Later landing screen directing users into account login and installment onboarding.",
+        caption: "Public Fly Now, Pay Later landing screen directing users into account login and installment onboarding.",
         alt: "Visaro installment payment landing screen",
       },
       {
         src: visaroImg2,
-        caption: "Visaro HR & Credit on Request showcase highlighting employee advance workflows and interactive help.",
+        caption: "Public HR & Credit on Request overview page introducing employee advance workflows.",
         alt: "Visaro HR and credit product screen",
       },
     ],
     overview:
-      "At Visaro Nigeria, customer onboarding spans installment financing and workforce credit checks. I built the frontend React components and defined predictable client-server API contracts for multi-step verification.",
+      "At Visaro Nigeria, I worked on both customer-facing onboarding flows and authenticated operational dashboards for installment financing and HR credit products. Only public product pages are shown here since the internal dashboard screens are confidential.",
     challenge:
-      "Asynchronous identity verification requests return partial statuses and external validation errors that previously required ad-hoc UI handling across forms.",
+      "Verification flows and multi-section dashboards depended on several asynchronous endpoints returning partial states and external validation errors, making UI state hard to keep consistent across views.",
     solution:
-      "Built typed React onboarding steps with Tailwind CSS and standardized client-server request/response schemas plus uniform error states for async verification calls.",
+      "Built typed React and Tailwind CSS interfaces backed by a shared API integration layer that normalized payloads, loading states, and error handling across both onboarding forms and dashboard views.",
     features: [
       {
-        title: "Modular Verification Components",
+        title: "Operational Dashboards & Endpoint Integration",
         description:
-          "Reusable form inputs, step states, and confirmation views across personal and business onboarding flows.",
+          "Wired multi-view dashboards to backend REST endpoints with typed state handling, filtering, and clear loading and error states.",
       },
       {
-        title: "Standardized API Contracts",
+        title: "Customer Onboarding & Verification",
         description:
-          "Consistent TypeScript payload types and structured client error recovery for asynchronous backend checks.",
+          "Implemented step-by-step onboarding and identity verification screens across personal and business accounts.",
+      },
+      {
+        title: "Shared API Contracts",
+        description:
+          "Aligned TypeScript request and response types with structured client-side error recovery for async backend checks.",
       },
     ],
     architecturePoints: [
-      "Strict TypeScript payload schemas shared across form state hooks and API request wrappers.",
-      "Explicit loading, retry, and field-level error states for external verification timeouts.",
+      "Typed API client wrappers keeping dashboard queries, form submissions, and async verification checks consistent.",
+      "Explicit loading, retry, and field-level error handling for external verification and data-fetching delays.",
     ],
     tradeoffs: [
-      "Standardized error response parsing in one shared client layer instead of handling status codes inside individual React views.",
+      "Centralized API response parsing and error handling in one shared client layer instead of repeating status-code checks inside individual dashboard views.",
     ],
     outcome:
-      "Shipped across the live visaro.ng platform supporting personal installment onboarding and business portal signups.",
+      "Shipped in production on visaro.ng across public onboarding, identity verification, and internal dashboard workflows.",
   },
   {
     id: "tsa-global",
@@ -603,7 +609,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Remote",
     period: "Dec 2025 - Aug 2026",
     achievements: [
-      "Built modular, responsive UI components in React and Tailwind CSS for customer onboarding and identity verification flows.",
+      "Built customer onboarding, identity verification flows, and operational dashboards in React, TypeScript, and Tailwind CSS.",
+      "Integrated backend REST endpoints across dashboard views, handling data states, filtering, and async error recovery.",
       "Standardized client-server API contracts, defining request/response schemas and error handling for asynchronous verification requests.",
     ],
     techStack: ["React", "TypeScript", "JavaScript", "Tailwind CSS", "REST APIs"],
