@@ -11,7 +11,6 @@ import {
   Layers, 
   Briefcase, 
   Calendar, 
-  Database, 
   CheckCircle2, 
   Sparkles,
   ChevronLeft,
@@ -224,7 +223,7 @@ export default function ProjectDetails() {
         <div className="relative z-10 mb-12 rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-6 sm:p-8 shadow-2xl overflow-hidden">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-heading text-xl font-bold text-white flex items-center gap-2">
-              <span>Visual Interface &amp; Gallery</span>
+              <span>Screenshots</span>
               <span className="text-xs font-mono text-slate-400 font-normal tabular-nums">
                 ({selectedScreenshotIdx + 1} of {screenshots.length})
               </span>
@@ -351,14 +350,14 @@ export default function ProjectDetails() {
         )}
       </AnimatePresence>
 
-      {/* Challenge & Engineering Solution */}
+      {/* Problem & Approach */}
       {(project.challenge || project.solution) && (
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
           {project.challenge && (
             <div className="rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-8 shadow-xl">
               <h2 className="font-heading text-xl font-bold text-white mb-3 flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-amber-400" />
-                <span>The Challenge</span>
+                <span>The Problem</span>
               </h2>
               <p className="text-sm text-[#8a94a6] leading-relaxed">
                 {project.challenge}
@@ -370,7 +369,7 @@ export default function ProjectDetails() {
             <div className="rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-8 shadow-xl">
               <h2 className="font-heading text-xl font-bold text-white mb-3 flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                <span>Engineering Solution</span>
+                <span>How I Built It</span>
               </h2>
               <p className="text-sm text-[#8a94a6] leading-relaxed">
                 {project.solution}
@@ -380,11 +379,11 @@ export default function ProjectDetails() {
         </div>
       )}
 
-      {/* Key Features Breakdown */}
+      {/* What I Built Breakdown */}
       {project.features && project.features.length > 0 && (
-        <div className="relative z-10 mb-12 rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-8 sm:p-10 shadow-2xl">
+        <div className="relative z-10 mb-10 rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-8 sm:p-10 shadow-2xl">
           <h2 className="font-heading text-2xl font-bold text-white mb-6">
-            Core Features & Architecture
+            What I Built
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {project.features.map((feature, idx) => (
@@ -405,56 +404,13 @@ export default function ProjectDetails() {
         </div>
       )}
 
-      {/* Database Schema & Key Entities */}
-      {project.databaseEntities && project.databaseEntities.length > 0 && (
-        <div className="relative z-10 mb-12 rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-8 sm:p-10 shadow-2xl">
-          <div className="flex items-center gap-2 mb-4">
-            <Database size={20} className="text-emerald-400" />
-            <h2 className="font-heading text-2xl font-bold text-white">
-              Database Design & Entity Relationships
-            </h2>
-          </div>
-          <p className="text-xs sm:text-sm text-[#8a94a6] mb-6">
-            Relational model entities, primary keys, and foreign key structures engineered for referential integrity.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {project.databaseEntities.map((entity, idx) => (
-              <div
-                key={idx}
-                className="p-3.5 rounded-xl bg-[#050505] border border-white/[0.06] font-mono text-xs text-slate-300 flex items-start gap-2"
-              >
-                <span className="text-emerald-400 font-bold tabular-nums">{String(idx + 1).padStart(2, '0')}.</span>
-                <span>{entity}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Architecture Highlights */}
-      {project.architecturePoints && project.architecturePoints.length > 0 && (
-        <div className="relative z-10 mb-12 rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-8 sm:p-10 shadow-2xl">
-          <h2 className="font-heading text-2xl font-bold text-white mb-4">
-            Architecture Highlights
-          </h2>
-          <ul className="space-y-3">
-            {project.architecturePoints.map((point, idx) => (
-              <li key={idx} className="flex items-start gap-3 text-sm text-[#8a94a6] leading-relaxed">
-                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-400 flex-shrink-0" />
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* Outcome & Engineering Trade-offs */}
+      {/* Key Decisions & Outcome */}
       {(project.outcome || (project.tradeoffs && project.tradeoffs.length > 0)) && (
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           {project.tradeoffs && project.tradeoffs.length > 0 && (
             <div className="rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-8 shadow-xl">
               <h2 className="font-heading text-xl font-bold text-white mb-4">
-                Engineering Trade-offs
+                Key Decisions
               </h2>
               <ul className="space-y-3">
                 {project.tradeoffs.map((item, idx) => (

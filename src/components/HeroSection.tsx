@@ -21,15 +21,15 @@ export default function BentoHero() {
           <div>
             <div className="inline-flex items-center gap-2 mb-5 text-xs font-mono text-emerald-400">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Available for Full-Stack &amp; AI Engineering roles</span>
+              <span>Open to Full-Stack &amp; AI Engineering roles</span>
             </div>
 
             <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold text-white tracking-tight leading-[1.16]">
-              Full-Stack &amp; AI Engineer shipping production backends, React apps, and autonomous agents.
+              Full-Stack &amp; AI Engineer building production backends, React apps, and AI systems.
             </h1>
 
             <p className="mt-6 text-[#8a94a6] text-sm sm:text-base leading-relaxed max-w-xl">
-              I'm Akintayo Haleem. Over the past 3 years, I have shipped a 100+ SKU e-commerce backend, 20+ endpoint REST APIs, and a Project I2M grant-backed AI ordering agent in Python, Django, FastAPI, and React.
+              I'm Akintayo Haleem. Over the past 3 years, I've built Python backends, React applications, and AI workflows across e-commerce, fintech, and healthcare.
             </p>
           </div>
 
@@ -125,8 +125,8 @@ export default function BentoHero() {
       <div className="relative z-10 mt-4">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
-            <h2 className="font-heading text-2xl font-bold text-white">Featured Work &amp; GitHub Activity</h2>
-            <p className="text-xs font-mono text-slate-400 mt-0.5">Flagship engineering case studies and live open-source activity</p>
+            <h2 className="font-heading text-2xl font-bold text-white">Selected Work &amp; GitHub Activity</h2>
+            <p className="text-xs font-mono text-slate-400 mt-0.5">Recent projects and live GitHub activity.</p>
           </div>
           <Link
             to="/projects"

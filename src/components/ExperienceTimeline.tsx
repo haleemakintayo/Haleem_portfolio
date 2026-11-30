@@ -12,7 +12,7 @@ export default function ExperienceTimeline() {
           Work Experience
         </h2>
         <p className="text-[#8a94a6] text-sm sm:text-base mt-2 max-w-2xl font-sans leading-relaxed">
-          Backend services, React interfaces, and REST APIs shipped across client and product teams.
+          Backend services, React interfaces, and APIs shipped across product and client teams.
         </p>
       </div>
 

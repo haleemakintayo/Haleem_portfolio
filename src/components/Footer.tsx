@@ -13,7 +13,7 @@ export default function Footer() {
             Haleem<span className="text-emerald-400">.dev</span>
           </div>
           <p className="text-xs sm:text-sm font-mono text-slate-400 max-w-sm">
-            Full-Stack &amp; AI Engineer building Python backends, React apps, and autonomous agents.
+            Full-Stack &amp; AI Engineer working with Python, Django, FastAPI, and React.
           </p>
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mt-3 text-xs font-mono text-slate-400">
             <Link to="/projects" className="py-1 hover:text-emerald-400 transition-colors">Projects</Link>

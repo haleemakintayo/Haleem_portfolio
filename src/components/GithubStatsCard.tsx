@@ -151,7 +151,7 @@ export default function GithubStatsCard({ username = 'haleemakintayo' }: GithubS
         </div>
 
         <p className="text-xs text-[#8a94a6] leading-relaxed mb-4">
-          Live repositories, earned stars, and primary languages from GitHub.
+          Public repos, stars, and primary languages pulled live from GitHub.
         </p>
       </div>
 
