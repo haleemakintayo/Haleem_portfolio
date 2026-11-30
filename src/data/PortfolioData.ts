@@ -20,6 +20,8 @@ import healthyarnVoiceImg from '../assets/healthyarn-voice-triage.png';
 import healthyarnAnswerImg from '../assets/healthyarn-dual-track-answer.png';
 import healthyarnAlertImg from '../assets/healthyarn-red-flag-alert.png';
 import healthyarnPortalImg from '../assets/healthyarn-governance-portal.png';
+import bukkaAiHeroImg from '../assets/bukka-ai-hero.jpg';
+import bukkaAiWorkflowImg from '../assets/bukka-ai-workflow.png';
 
 export const PERSONAL_INFO = {
   name: "Akintayo Haleem Opeyemi",
@@ -177,6 +179,21 @@ export const PROJECTS: ProjectItem[] = [
       "Awarded prototype development grant funding from Project I2M (Innovation to Market) after live pilot testing.",
     ],
     techStack: ["Python", "FastAPI", "Hugging Face", "LLMs", "PostgreSQL", "Webhooks"],
+    imageUrl: bukkaAiHeroImg,
+    screenshots: [
+      {
+        src: bukkaAiHeroImg,
+        caption:
+          "Bukka AI landing page introducing Auntie Chioma, the English and Pidgin WhatsApp sales assistant, alongside a live chat preview calculating menu items and cart totals.",
+        alt: "Bukka AI landing page hero with live WhatsApp ordering preview",
+      },
+      {
+        src: bukkaAiWorkflowImg,
+        caption:
+          "Three-step campus ordering workflow from table QR scan to WhatsApp AI cart building and verified direct bank settlement alerts.",
+        alt: "How Bukka AI Works three-step ordering and payment flow",
+      },
+    ],
     overview:
       "Campus food vendors manage rush-hour orders through manual chat messages, leading to missed item substitutions and unverified transfer receipts. Bukka AI automates inbound customer conversations from intent classification through webhook-verified checkout inside a single FastAPI backend.",
     challenge:
