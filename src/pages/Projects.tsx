@@ -18,7 +18,7 @@ import { PROJECTS, PERSONAL_INFO } from '../data/PortfolioData';
 import type { ProjectItem } from '../types';
 import ProjectsShowcase from '../components/ProjectsShowcase';
 
-const CATEGORIES = ["All", "Healthcare AI", "AI & Automation", "E-Commerce", "Commercial", "EdTech", "Fandom & Web", "Fintech"] as const;
+const CATEGORIES = ["All", "Healthcare AI", "HealthTech", "AI & Automation", "E-Commerce", "Commercial", "EdTech", "Fandom & Web", "Fintech"] as const;
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -31,6 +31,7 @@ export default function Projects() {
   const getCategoryIcon = (tag?: string) => {
     switch (tag) {
       case "Healthcare AI":
+      case "HealthTech":
         return <Activity size={15} className="text-emerald-400" />;
       case "AI & Automation":
         return <Bot size={15} className="text-emerald-400" />;

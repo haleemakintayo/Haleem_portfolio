@@ -17,6 +17,11 @@ import healthyarnAlertImg from '../assets/healthyarn-red-flag-alert.png';
 import healthyarnPortalImg from '../assets/healthyarn-governance-portal.png';
 import bukkaAiHeroImg from '../assets/bukka-ai-hero.jpg';
 import bukkaAiWorkflowImg from '../assets/bukka-ai-workflow.png';
+import hospitalEmrFrontdeskImg from '../assets/hospital-emr-frontdesk.png';
+import hospitalEmrDoctorImg from '../assets/hospital-emr-doctor.png';
+import hospitalEmrCashierImg from '../assets/hospital-emr-cashier.png';
+import hospitalEmrPharmacyImg from '../assets/hospital-emr-pharmacy.png';
+import hospitalEmrAdminImg from '../assets/hospital-emr-admin.png';
 
 export const PERSONAL_INFO = {
   name: "Akintayo Haleem Opeyemi",
@@ -149,6 +154,103 @@ export const PROJECTS: ProjectItem[] = [
       "Shipped a Dockerized NCS ITDC 2026 build covering 5 core health topics across 3 languages, verified with 97.1% FAQ match accuracy, 100% red-flag recall, and 77 passing tests.",
   },
   {
+    id: "hospital-emr",
+    title: "Hospital EMR & Billing Platform",
+    subtitle: "Multi-Department Electronic Medical Records & Revenue System",
+    featured: true,
+    status: "Commercial Product",
+    tag: "HealthTech",
+    role: "Full-Stack Engineer (Team Build)",
+    timeline: "2026",
+    description:
+      "Full-stack hospital EMR and billing product built with Next.js 16, TypeScript, and Django REST Framework across 6 staff portals, linking patient check-in, payment gates, clinical notes, and pharmacy dispensing.",
+    metrics: [
+      { label: "Staff Portals", value: "6 Role Workspaces" },
+      { label: "Architecture", value: "Next.js 16 + DRF" },
+      { label: "Stage", value: "Hospital Product Build" },
+    ],
+    points: [
+      "Worked across the Next.js 16 / TypeScript portals and Django REST Framework backend powering Front Desk, Nursing, Doctors, Cash Point, Pharmacy, and Admin.",
+      "Built the clinical visit payment-gate flow and idempotent Cash Point ledger tracking invoices, receipts, and reversals without double-charging.",
+      "Implemented the doctor consultation workspace (ICD-10 coding, orders, drafts) and pharmacy dispensing queue decoupling prescribed doses from billable stock packs.",
+    ],
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Django REST Framework",
+      "SimpleJWT",
+    ],
+    imageUrl: hospitalEmrAdminImg,
+    screenshots: [
+      {
+        src: hospitalEmrAdminImg,
+        caption:
+          "Admin executive dashboard tracking hospital-wide KPIs, live subsystem activity, clinical discard overhead, overdue invoice alerts, and daily revenue.",
+        alt: "Hospital EMR Admin Executive Dashboard",
+      },
+      {
+        src: hospitalEmrFrontdeskImg,
+        caption:
+          "Front Desk patient profile with an active consultation payment gate that keeps vitals intake locked until the fee is cleared at Cash Point.",
+        alt: "Hospital EMR Front Desk patient profile and payment gate",
+      },
+      {
+        src: hospitalEmrDoctorImg,
+        caption:
+          "Doctor consultation workspace combining allergy alerts, chief complaint quick-terms, history snippets, ICD-10 diagnosis search, and draft/sign-off controls.",
+        alt: "Hospital EMR Doctor clinical consultation workspace",
+      },
+      {
+        src: hospitalEmrCashierImg,
+        caption:
+          "Cash Point transaction ledger showing filterable receipts by department, status, and date with total recorded payment volume.",
+        alt: "Hospital EMR Cash Point transaction ledger",
+      },
+      {
+        src: hospitalEmrPharmacyImg,
+        caption:
+          "Pharmacy dispensing queue tracking clinical review status alongside payment clearance before allocating batches and handing over medications.",
+        alt: "Hospital EMR Pharmacy prescription queue",
+      },
+    ],
+    overview:
+      "Built with a team as a commercial hospital operations product, this platform connects Front Desk, Nursing, Doctors, Cash Point, Pharmacy, and Admin around one shared patient and billing record so departments do not lose visits or revenue between disconnected tools.",
+    challenge:
+      "Outpatient workflows break easily when billing and clinical queues are separate: patients can slip past payment into triage, invoices get double-settled during retries, and pharmacists receive dosage instructions that do not map cleanly to physical blister packs or bottles.",
+    solution:
+      "Worked across both the Next.js 16 frontend and modular Django REST backend to enforce a step-by-step visit lifecycle (check-in, payment clearance, triage, consultation, and pharmacy fulfillment) backed by JWT role routing and an idempotent billing ledger.",
+    features: [
+      {
+        title: "Payment-Gated Visit Lifecycle",
+        description:
+          "Enforces consultation fee clearance before vitals and triage intake while still supporting same-day follow-up visits cleanly.",
+      },
+      {
+        title: "Auditable Cash Point Ledger",
+        description:
+          "Handles invoice settlement, receipts, and reversals with idempotent payment processing so retries never create duplicate charges.",
+      },
+      {
+        title: "Doctor Consultation Workspace",
+        description:
+          "Lets physicians record chief complaints, HPI, ICD-10 diagnoses, lab orders, and prescriptions with draft saving and encounter sign-off.",
+      },
+      {
+        title: "Pharmacy Dosage-to-Pack Queue",
+        description:
+          "Separates clinical prescriptions from billable physical packaging units, tracking clinical review status, financial clearance, and discard overhead.",
+      },
+    ],
+    tradeoffs: [
+      "Decoupled prescribed clinical dosages from physical pharmacy stock units (sachets, packs, bottles) instead of billing raw tablet counts, keeping inventory deductions and clinical discard tracking accurate.",
+      "Supported both canonical UUIDs and human-readable hospital IDs (like PAT-00001) in backend serializers so staff search stays fast without brittle frontend lookups.",
+    ],
+    outcome:
+      "Built end-to-end across 6 role-based portals and 11 modular Django apps as a commercial hospital EMR product ready for pilot deployment.",
+  },
+  {
     id: "bukka-ai",
     title: "Bukka AI",
     subtitle: "WhatsApp AI Ordering Agent for Food Vendors",
@@ -213,7 +315,6 @@ export const PROJECTS: ProjectItem[] = [
     id: "cedarmen",
     title: "CedarMen Collection",
     subtitle: "Production E-Commerce Backend (cedarmen.shop)",
-    featured: true,
     status: "Production",
     tag: "E-Commerce",
     role: "Full-Stack Engineer",

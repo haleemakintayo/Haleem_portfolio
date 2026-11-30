@@ -56,6 +56,7 @@ export default function ProjectsShowcase({ projects = PROJECTS }: ProjectsShowca
   const getCategoryIcon = (tag?: string) => {
     switch (tag) {
       case 'Healthcare AI':
+      case 'HealthTech':
         return <Activity size={14} className="text-emerald-400" />;
       case 'AI & Automation':
         return <Bot size={14} className="text-emerald-400" />;

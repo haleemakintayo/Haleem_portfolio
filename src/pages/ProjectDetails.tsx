@@ -79,6 +79,7 @@ export default function ProjectDetails() {
   const getCategoryIcon = (tag?: string) => {
     switch (tag) {
       case "Healthcare AI":
+      case "HealthTech":
         return <Activity size={15} className="text-emerald-400" />;
       case "AI & Automation":
         return <Bot size={15} className="text-emerald-400" />;
