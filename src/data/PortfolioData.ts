@@ -22,6 +22,10 @@ import hospitalEmrDoctorImg from '../assets/hospital-emr-doctor.png';
 import hospitalEmrCashierImg from '../assets/hospital-emr-cashier.png';
 import hospitalEmrPharmacyImg from '../assets/hospital-emr-pharmacy.png';
 import hospitalEmrAdminImg from '../assets/hospital-emr-admin.png';
+import fraudshieldScoreImg from '../assets/fraudshield-score.png';
+import fraudshieldOverviewImg from '../assets/fraudshield-overview.png';
+import fraudshieldModelCardImg from '../assets/fraudshield-model-card.png';
+import fraudshieldHowItWorksImg from '../assets/fraudshield-how-it-works.png';
 
 export const PERSONAL_INFO = {
   name: "Akintayo Haleem Opeyemi",
@@ -42,11 +46,11 @@ export const PERSONAL_INFO = {
 export const SKILLS: SkillCategory[] = [
   {
     category: "Back-End",
-    skills: ["Python", "Django", "FastAPI", "RESTful APIs", "SQL", "PostgreSQL", "MySQL"],
+    skills: ["Python", "Django", "Django REST Framework", "FastAPI", "RESTful APIs", "SQL", "PostgreSQL", "MySQL", "SQLite"],
   },
   {
     category: "Front-End",
-    skills: ["React", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"],
+    skills: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"],
   },
   {
     category: "AI/ML & Data",
@@ -54,7 +58,7 @@ export const SKILLS: SkillCategory[] = [
   },
   {
     category: "Tools & DevOps",
-    skills: ["Docker", "Git", "GitHub", "Linux/Bash", "Postman", "Figma", "Jira"],
+    skills: ["Docker", "Git", "GitHub", "GitHub Actions", "Linux/Bash", "Postman", "Figma", "Jira"],
   },
 ];
 
@@ -249,6 +253,93 @@ export const PROJECTS: ProjectItem[] = [
     ],
     outcome:
       "Built end-to-end across 6 role-based portals and 11 modular Django apps as a commercial hospital EMR product ready for pilot deployment.",
+  },
+  {
+    id: "fraudshield",
+    title: "FraudShield",
+    subtitle: "Real-Time Credit-Card Fraud Scoring & Drift Monitor",
+    status: "Open Source",
+    tag: "Fintech",
+    role: "Solo ML & Backend Engineer",
+    timeline: "Dec 2026",
+    description:
+      "Real-time credit-card fraud scoring API and risk-ops workbench built with FastAPI, scikit-learn, and SQLite, pairing a tuned Random Forest model (91.7% precision, 81.1% recall) with live PSI drift monitoring.",
+    metrics: [
+      { label: "Precision / Recall", value: "91.7% / 81.1%" },
+      { label: "False Alarms", value: "7 of 56,651" },
+      { label: "ROC-AUC", value: "0.9548" },
+    ],
+    points: [
+      "Deduplicated 284,807 transactions before stratified 60/20/20 splitting and tuned a 150-tree Random Forest to a 27.14% validation threshold.",
+      "Built a FastAPI scoring service supporting single JSON payloads, 1,000-row CSV batches, optional API-key auth, and Low/Watch/High Risk routing.",
+      "Added SQLite decision logging, Population Stability Index (PSI) drift checks, Docker packaging, and automated GitHub Actions CI.",
+    ],
+    techStack: [
+      "Python",
+      "FastAPI",
+      "scikit-learn",
+      "SQLite",
+      "Bootstrap 5",
+      "Docker",
+      "GitHub Actions",
+    ],
+    githubUrl: "https://github.com/haleemakintayo/fraudshield",
+    imageUrl: fraudshieldScoreImg,
+    screenshots: [
+      {
+        src: fraudshieldScoreImg,
+        caption:
+          "Transaction scorer flagging a $59.00 anomalous purchase at 89.32% fraud probability against the 27.14% alert threshold.",
+        alt: "FraudShield score transaction screen showing high-risk 89.32% fraud alert",
+      },
+      {
+        src: fraudshieldOverviewImg,
+        caption:
+          "Live operations overview tracking recent SQLite-logged decisions, alert rates, risk tier distribution, and PSI drift sample progress.",
+        alt: "FraudShield live overview dashboard with recent predictions and PSI drift status",
+      },
+      {
+        src: fraudshieldModelCardImg,
+        caption:
+          "Model Card comparing random stratified test metrics against a chronological temporal split alongside exported evaluation plots.",
+        alt: "FraudShield Model Card comparing random stratified and chronological split metrics",
+      },
+      {
+        src: fraudshieldHowItWorksImg,
+        caption:
+          "Built-in How It Works guide documenting the 3-stage validation pipeline, risk tier cutoffs, PSI thresholds, and curl/Python API examples.",
+        alt: "FraudShield How It Works pipeline and API quickstart guide",
+      },
+    ],
+    overview:
+      "Credit-card fraud makes up only 0.17% of transactions (492 out of 284,807). FraudShield is an open-source FastAPI scoring service and risk-ops workbench built to catch rare fraud with minimal false alarms, log every decision to SQLite, and watch for live feature drift.",
+    challenge:
+      "A naive classifier hits 99.8% accuracy while catching zero fraud, duplicate rows can leak across train/test splits, and fraud behavior shifts over time so static models silently degrade without monitoring.",
+    solution:
+      "Removed 1,081 exact duplicate rows before splitting, tuned a 150-tree Random Forest threshold on validation data (27.14%), wrapped inference in a validated FastAPI service with SQLite persistence and PSI drift checks, and served a zero-build operations UI directly from FastAPI.",
+    features: [
+      {
+        title: "Leakage-Free Training & Temporal Audit",
+        description:
+          "Deduplicates data prior to 60/20/20 splitting, tunes the decision threshold on validation F1, and runs a chronological split (91.67% precision, 74.32% recall) to measure time-ordered decay.",
+      },
+      {
+        title: "FastAPI Scoring & Batch Pipeline",
+        description:
+          "Validates all 30 numeric predictors (Time, V1-V28, Amount), scores single JSON or 1,000-row CSV batches with optional X-API-Key auth, and maps scores into Low, Watch, and High Risk tiers.",
+      },
+      {
+        title: "SQLite Audit Log & PSI Drift Workbench",
+        description:
+          "Logs every scored transaction to SQLite and compares live traffic against training quantiles using Population Stability Index (PSI) once 30+ samples accumulate.",
+      },
+    ],
+    tradeoffs: [
+      "Tuned the alert threshold on validation data (27.14%) instead of using a default 50% cutoff, catching 77 of 95 test fraud cases with only 7 false alarms out of 56,651 legitimate purchases.",
+      "Served the ops workbench as static HTML, Bootstrap 5, and vanilla JS directly from FastAPI with SQLite storage so the full stack runs in one container with no Node build step.",
+    ],
+    outcome:
+      "Shipped an open-source, Dockerized ML service and workbench with 0.9548 ROC-AUC (86.03% F1) on 56,746 held-out test transactions and automated GitHub Actions CI.",
   },
   {
     id: "bukka-ai",

@@ -17,6 +17,7 @@ export interface ProjectScreenshot {
 export type ProjectStatus =
   | 'Production'
   | 'Commercial Product'
+  | 'Open Source'
   | 'Pilot & Grant-Backed'
   | 'Competition Build'
   | 'Hackathon Build';
