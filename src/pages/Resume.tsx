@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Download, ExternalLink, FileText, CheckCircle2, GraduationCap, Briefcase, Award } from 'lucide-react';
 import { PERSONAL_INFO, SKILLS, EXPERIENCES, HONORS } from '../data/PortfolioData';
+import NextStepCard from '../components/NextStepCard';
 
 export default function Resume() {
   const [activeTab, setActiveTab] = useState<'preview' | 'structured'>(() =>
@@ -10,43 +11,45 @@ export default function Resume() {
   const resumePdfPath = '/Akintayo_Haleem_Opeyemi_Resume.pdf';
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] px-4 py-10 md:px-8 max-w-5xl mx-auto w-full">
+    <div className="relative min-h-[calc(100vh-4rem)] px-4 py-6 sm:py-10 md:px-8 max-w-5xl mx-auto w-full">
       {/* Top Header / Actions Bar */}
-      <div className="relative z-10 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="relative z-10 mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0a0a0c]/80 border border-white/[0.08] text-xs font-mono text-slate-300 hover:text-white hover:border-emerald-500/30 transition-all shadow-md active:scale-95 self-start"
+          className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-[#0a0a0c]/80 border border-white/[0.08] text-xs font-mono text-slate-300 hover:text-white hover:border-emerald-500/30 transition-colors shadow-md active:scale-95 self-start"
         >
           <ArrowLeft size={14} />
           <span>Back to Home</span>
         </Link>
 
         {/* View / Download Actions */}
-        <div className="flex items-center gap-2.5">
+        <div className="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto">
           <a
             href={resumePdfPath}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-xs font-mono text-slate-300 hover:text-white transition-all active:scale-95"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 whitespace-nowrap rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-xs font-mono text-slate-300 hover:text-white transition-colors active:scale-95"
           >
-            <ExternalLink size={14} />
-            <span>Open in Tab</span>
+            <ExternalLink size={14} className="shrink-0" />
+            <span className="sm:hidden">Open PDF</span>
+            <span className="hidden sm:inline">Open in Tab</span>
           </a>
 
           <a
             href={resumePdfPath}
             download="Akintayo_Haleem_Opeyemi_Resume.pdf"
-            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-xs font-mono shadow-lg shadow-black/40 transition-all active:scale-95"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-5 whitespace-nowrap rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-xs font-mono shadow-lg shadow-black/40 transition-colors active:scale-95"
           >
-            <Download size={14} />
-            <span>Download PDF</span>
+            <Download size={14} className="shrink-0" />
+            <span className="sm:hidden">Download</span>
+            <span className="hidden sm:inline">Download PDF</span>
           </a>
         </div>
       </div>
 
       {/* Hero Header Card */}
-      <div className="relative z-10 rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-6 sm:p-10 mb-8 shadow-2xl">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="relative z-10 rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-5 sm:p-10 mb-6 sm:mb-8 shadow-2xl">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
           <div>
             <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               {PERSONAL_INFO.name}
@@ -60,28 +63,30 @@ export default function Resume() {
           </div>
 
           {/* Tab Switcher (PDF Preview vs Structured View) */}
-          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#050505] border border-white/[0.08] text-xs font-mono self-start md:self-auto">
+          <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-full bg-[#050505] border border-white/[0.08] text-xs font-mono w-full sm:w-auto self-start md:self-auto">
             <button
               onClick={() => setActiveTab('preview')}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${
+              className={`flex items-center justify-center gap-1.5 min-h-[44px] px-2.5 sm:px-3.5 whitespace-nowrap rounded-full transition-colors ${
                 activeTab === 'preview'
                   ? 'bg-white text-black font-semibold shadow-md'
-                  : 'text-slate-400 hover:text-white'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
-              <FileText size={13} />
-              <span>PDF Document</span>
+              <FileText size={13} className="shrink-0" />
+              <span className="sm:hidden">PDF</span>
+              <span className="hidden sm:inline">PDF Document</span>
             </button>
             <button
               onClick={() => setActiveTab('structured')}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${
+              className={`flex items-center justify-center gap-1.5 min-h-[44px] px-2.5 sm:px-3.5 whitespace-nowrap rounded-full transition-colors ${
                 activeTab === 'structured'
                   ? 'bg-white text-black font-semibold shadow-md'
-                  : 'text-slate-400 hover:text-white'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
-              <Briefcase size={13} />
-              <span>Structured View</span>
+              <Briefcase size={13} className="shrink-0" />
+              <span className="sm:hidden">Structured</span>
+              <span className="hidden sm:inline">Structured View</span>
             </button>
           </div>
         </div>
@@ -90,16 +95,59 @@ export default function Resume() {
       {/* Main Content Area */}
       <div className="relative z-10">
         {activeTab === 'preview' ? (
-          /* Live PDF Embedded Viewer */
-          <div className="native-cursor rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-3 sm:p-5 shadow-2xl overflow-hidden">
-            <div className="w-full h-[75vh] sm:h-[85vh] rounded-2xl overflow-hidden bg-[#050505] border border-white/[0.06]">
+          /* Live PDF Embedded Viewer (desktop) + clean mobile fallback */
+          <div className="native-cursor rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-4 sm:p-5 shadow-2xl overflow-hidden">
+            {/* Desktop inline iframe */}
+            <div className="hidden md:block w-full h-[85vh] rounded-2xl overflow-hidden bg-[#050505] border border-white/[0.06]">
               <iframe
                 src={`${resumePdfPath}#toolbar=1&navpanes=0`}
                 title="Akintayo Haleem Resume PDF"
                 className="w-full h-full border-0"
               />
             </div>
-            <div className="mt-3 flex items-center justify-between px-2 text-xs font-mono text-slate-400">
+
+            {/* Mobile fallback (inline PDF iframes render blank across mobile browsers) */}
+            <div className="md:hidden py-8 px-4 rounded-2xl bg-[#050505] border border-white/[0.06] text-center space-y-4">
+              <div className="mx-auto w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                <FileText size={22} />
+              </div>
+              <div>
+                <h2 className="font-heading text-lg font-bold text-white">
+                  1-Page Resume PDF
+                </h2>
+                <p className="text-xs text-[#8a94a6] mt-1.5 max-w-xs mx-auto leading-relaxed">
+                  Inline PDF previews often appear blank on mobile browsers. Open or download the file directly, or browse the structured view.
+                </p>
+              </div>
+              <div className="flex flex-col gap-2.5 max-w-xs mx-auto pt-1">
+                <a
+                  href={resumePdfPath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-sm transition-colors active:scale-95"
+                >
+                  <ExternalLink size={15} />
+                  <span>Open PDF</span>
+                </a>
+                <a
+                  href={resumePdfPath}
+                  download="Akintayo_Haleem_Opeyemi_Resume.pdf"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-white font-medium text-xs font-mono transition-colors active:scale-95"
+                >
+                  <Download size={14} />
+                  <span>Download PDF</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('structured')}
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors"
+                >
+                  <span>Switch to Structured View</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-3 hidden md:flex items-center justify-between px-2 text-xs font-mono text-slate-400">
               <span>PDF Viewer</span>
               <a
                 href={resumePdfPath}
@@ -113,10 +161,10 @@ export default function Resume() {
           </div>
         ) : (
           /* Structured Overview Breakdown */
-          <div className="space-y-6">
+          <div className="space-y-5 sm:space-y-6">
             
             {/* Education */}
-            <div className="rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-6 sm:p-8 shadow-xl">
+            <div className="rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-5 sm:p-8 shadow-xl">
               <div className="flex items-center gap-2 mb-4 text-white font-heading text-xl font-bold">
                 <GraduationCap size={18} className="text-emerald-400" />
                 <h2>Education</h2>
@@ -135,7 +183,7 @@ export default function Resume() {
             </div>
 
             {/* Technical Skills */}
-            <div className="rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-6 sm:p-8 shadow-xl">
+            <div className="rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-5 sm:p-8 shadow-xl">
               <div className="flex items-center gap-2 mb-4 text-white font-heading text-xl font-bold">
                 <CheckCircle2 size={18} className="text-emerald-400" />
                 <h2>Technical Competencies</h2>
@@ -162,7 +210,7 @@ export default function Resume() {
             </div>
 
             {/* Work Experience */}
-            <div className="rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-6 sm:p-8 shadow-xl">
+            <div className="rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-5 sm:p-8 shadow-xl">
               <div className="flex items-center gap-2 mb-4 text-white font-heading text-xl font-bold">
                 <Briefcase size={18} className="text-emerald-400" />
                 <h2>Work Experience</h2>
@@ -202,7 +250,7 @@ export default function Resume() {
 
             {/* Honors & Awards */}
             {HONORS && HONORS.length > 0 && (
-              <div className="rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-6 sm:p-8 shadow-xl">
+              <div className="rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-5 sm:p-8 shadow-xl">
                 <div className="flex items-center gap-2 mb-4 text-white font-heading text-xl font-bold">
                   <Award size={18} className="text-emerald-400" />
                   <h2>Leadership & Honors</h2>
@@ -220,6 +268,16 @@ export default function Resume() {
 
           </div>
         )}
+      </div>
+
+      {/* Guided Next Step */}
+      <div className="relative z-10">
+        <NextStepCard
+          to="/projects"
+          label="Open projects"
+          title="See the work behind the resume"
+          description="Inspect screenshots, architecture decisions, and live deployments."
+        />
       </div>
 
     </div>
