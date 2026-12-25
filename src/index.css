@@ -34,15 +34,22 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
+    scroll-padding-bottom: 6rem;
     overflow-x: hidden;
     scrollbar-width: thin;
     scrollbar-color: rgba(52, 211, 153, 0.25) #050505;
+    -webkit-tap-highlight-color: rgba(52, 211, 153, 0.14);
   }
 
   body {
     overflow-x: hidden;
     min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  a, button {
+    touch-action: manipulation;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -111,5 +118,12 @@
   .animate-pulse,
   .animate-ping {
     animation: none !important;
+  }
+}
+
+/* Reclaim reading height on short mobile landscape phones */
+@media (max-height: 450px) and (orientation: landscape) {
+  .mobile-bottom-dock {
+    display: none;
   }
 }

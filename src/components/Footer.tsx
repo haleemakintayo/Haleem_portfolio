@@ -4,7 +4,7 @@ import { PERSONAL_INFO } from '../data/PortfolioData';
 
 export default function Footer() {
   return (
-    <footer id="contact" className="w-full border-t border-white/[0.06] bg-[#050505]/90 py-16 px-4 md:px-8 mt-20 relative z-10">
+    <footer id="contact" className="w-full border-t border-white/[0.06] bg-[#050505]/90 pt-14 pb-28 md:py-16 px-4 md:px-8 mt-14 md:mt-20 relative z-10">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
         
         {/* Left: Branding & Tagline */}
@@ -16,12 +16,12 @@ export default function Footer() {
             Full-Stack &amp; AI Engineer working with Python, Django, FastAPI, and React.
           </p>
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mt-3 text-xs font-mono text-slate-400">
-            <Link to="/projects" className="py-1 hover:text-emerald-400 transition-colors">Projects</Link>
-            <Link to="/resume" className="py-1 hover:text-emerald-400 transition-colors">Resume</Link>
+            <Link to="/projects" className="inline-flex items-center min-h-[44px] px-1 hover:text-emerald-400 transition-colors">Projects</Link>
+            <Link to="/resume" className="inline-flex items-center min-h-[44px] px-1 hover:text-emerald-400 transition-colors">Resume</Link>
             <a 
               href="/Akintayo_Haleem_Opeyemi_Resume.pdf" 
               download="Akintayo_Haleem_Opeyemi_Resume.pdf" 
-              className="py-1 hover:text-emerald-400 transition-colors flex items-center gap-1"
+              className="inline-flex items-center min-h-[44px] px-1 hover:text-emerald-400 transition-colors gap-1"
             >
               <Download size={12} />
               <span>Download CV</span>
@@ -33,7 +33,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center gap-4">
           <a
             href={`mailto:${PERSONAL_INFO.email}`}
-            className="px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-xs sm:text-sm transition-all shadow-lg shadow-black/40 active:scale-95 flex items-center gap-2"
+            className="min-h-[44px] px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-xs sm:text-sm transition-colors shadow-lg shadow-black/40 active:scale-95 flex items-center gap-2 whitespace-nowrap"
           >
             <Mail size={15} />
             <span>{PERSONAL_INFO.email}</span>
@@ -45,7 +45,7 @@ export default function Footer() {
               href={PERSONAL_INFO.github}
               target="_blank"
               rel="noreferrer"
-              className="h-10 w-10 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-slate-300 hover:text-white flex items-center justify-center transition-all active:scale-95"
+              className="h-11 w-11 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-slate-300 hover:text-white flex items-center justify-center transition-colors active:scale-95"
               aria-label="GitHub Profile"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -57,7 +57,7 @@ export default function Footer() {
               href={PERSONAL_INFO.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="h-10 w-10 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-slate-300 hover:text-white flex items-center justify-center transition-all active:scale-95"
+              className="h-11 w-11 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-slate-300 hover:text-white flex items-center justify-center transition-colors active:scale-95"
               aria-label="LinkedIn Profile"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -69,7 +69,7 @@ export default function Footer() {
               href={PERSONAL_INFO.twitter}
               target="_blank"
               rel="noreferrer"
-              className="h-10 w-10 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-slate-300 hover:text-white flex items-center justify-center transition-all active:scale-95"
+              className="h-11 w-11 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-slate-300 hover:text-white flex items-center justify-center transition-colors active:scale-95"
               aria-label="Twitter / X Profile"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -81,10 +81,14 @@ export default function Footer() {
 
       </div>
 
-      <div className="max-w-6xl mx-auto mt-10 pt-6 border-t border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+      <div className="max-w-6xl mx-auto mt-10 pt-6 border-t border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-400 text-center sm:text-left">
         <div>© {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights reserved.</div>
-        <div className="flex items-center gap-1 text-slate-400">
-          Built with <span className="text-emerald-400">React</span>, <span className="text-emerald-400">Tailwind</span> & <span className="text-emerald-400">Framer Motion</span>
+        <div className="flex flex-wrap items-center justify-center gap-x-1 gap-y-0.5 text-slate-400">
+          <span>Built with</span>
+          <span className="text-emerald-400">React</span><span>,</span>
+          <span className="text-emerald-400">Tailwind</span>
+          <span>&amp;</span>
+          <span className="text-emerald-400">Framer Motion</span>
         </div>
       </div>
     </footer>

@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import './App.css';
 import Navbar from './components/Navbar';
+import MobileBottomNav from './components/MobileBottomNav';
 import Loader from './components/Loader';
 import { GridPattern } from '@/registry/magicui/grid-pattern';
 import { cn } from '@/lib/utils';
@@ -50,7 +51,7 @@ function HomePage() {
 function ExperiencePage() {
   return (
     <div className="pt-6">
-      <ExperienceTimeline />
+      <ExperienceTimeline headingLevel="h1" />
       <Footer />
     </div>
   );
@@ -128,9 +129,6 @@ export default function App() {
                 [12, 15],
                 [15, 10],
                 [10, 15],
-                [15, 10],
-                [10, 15],
-                [15, 10],
               ]}
               className={cn(
                 "[mask-image:radial-gradient(700px_circle_at_center,white,transparent)]",
@@ -142,7 +140,7 @@ export default function App() {
           <AnimatePresence mode="wait">
             {isLoading && (
               <Loader 
-                duration={2000} 
+                duration={600} 
                 onComplete={handleLoaderComplete} 
               />
             )}
@@ -155,7 +153,7 @@ export default function App() {
             className="relative z-10 min-h-screen flex flex-col"
           >
             <Navbar />
-            <main className="flex-grow pt-16">
+            <main className="flex-grow pt-14 md:pt-16">
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/projects" element={<ProjectsPage />} />
@@ -165,6 +163,7 @@ export default function App() {
                 <Route path="*" element={<HomePage />} />
               </Routes>
             </main>
+            <MobileBottomNav />
           </motion.div>
         </div>
       </Router>
