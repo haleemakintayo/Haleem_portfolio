@@ -49,10 +49,10 @@ export default function Projects() {
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] px-4 py-12 md:px-8 max-w-7xl mx-auto w-full">
+    <div className="relative min-h-[calc(100vh-4rem)] px-4 py-8 sm:py-12 md:px-8 max-w-7xl mx-auto w-full">
       {/* Header section */}
-      <div className="text-center max-w-2xl mx-auto mb-10 relative z-10">
-        <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+      <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10 relative z-10">
+        <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3 sm:mb-4">
           Selected Works
         </h1>
         <p className="font-sans text-[#8a94a6] text-sm sm:text-base leading-relaxed">
@@ -60,41 +60,47 @@ export default function Projects() {
         </p>
 
         {/* Filter controls & View Switcher */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
-          {/* Category filter pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {CATEGORIES.map((category) => {
-              const isSelected = selectedCategory === category;
-              const count = category === "All" 
-                ? PROJECTS.length 
-                : PROJECTS.filter(p => p.tag === category).length;
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3 mt-6 sm:mt-8">
+          {/* Category filter pills: horizontal snap-scroll rail on mobile */}
+          <div className="relative -mx-4 px-4 sm:mx-0 sm:px-0 w-[calc(100%+2rem)] sm:w-auto">
+            <div className="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap sm:justify-center no-scrollbar snap-x snap-mandatory py-1 pr-6 sm:pr-0">
+              {CATEGORIES.map((category) => {
+                const isSelected = selectedCategory === category;
+                const count = category === "All" 
+                  ? PROJECTS.length 
+                  : PROJECTS.filter(p => p.tag === category).length;
 
-              return (
-                <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all flex items-center gap-2 ${
-                    isSelected
-                      ? "bg-emerald-500 text-black font-semibold shadow-md shadow-black/40"
-                      : "bg-[#0a0a0c]/80 text-[#8a94a6] hover:text-white border border-white/[0.08] hover:border-white/[0.2]"
-                  }`}
-                >
-                  <span>{category}</span>
-                  <span className={`text-xs px-1.5 py-0.2 rounded-full tabular-nums ${
-                    isSelected ? "bg-black/20 text-black" : "bg-white/[0.06] text-slate-400"
-                  }`}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
+                return (
+                  <button
+                    key={category}
+                    onClick={() => setSelectedCategory(category)}
+                    className={`shrink-0 snap-start min-h-[44px] px-3.5 py-2 rounded-full text-xs font-mono transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                      isSelected
+                        ? "bg-emerald-500 text-black font-semibold shadow-md shadow-black/40"
+                        : "bg-[#0a0a0c]/80 text-[#8a94a6] hover:text-white border border-white/[0.08] hover:border-white/[0.2]"
+                    }`}
+                  >
+                    <span>{category}</span>
+                    <span className={`text-xs px-1.5 py-0.2 rounded-full tabular-nums ${
+                      isSelected ? "bg-black/20 text-black" : "bg-white/[0.06] text-slate-400"
+                    }`}>
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              aria-hidden="true"
+              className="sm:hidden pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[#050505] to-transparent"
+            />
           </div>
 
           {/* View mode toggle */}
-          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#0a0a0c]/90 border border-white/[0.08] text-xs font-mono ml-0 sm:ml-2">
+          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#0a0a0c]/90 border border-white/[0.08] text-xs font-mono sm:ml-2">
             <button
               onClick={() => setViewMode("3d")}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full transition-all ${
+              className={`flex items-center gap-1.5 min-h-[44px] px-3.5 py-1 rounded-full transition-colors ${
                 viewMode === "3d"
                   ? "bg-white/[0.1] text-white font-medium border border-white/[0.1]"
                   : "text-[#8a94a6] hover:text-white"
@@ -106,7 +112,7 @@ export default function Projects() {
             </button>
             <button
               onClick={() => setViewMode("grid")}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full transition-all ${
+              className={`flex items-center gap-1.5 min-h-[44px] px-3.5 py-1 rounded-full transition-colors ${
                 viewMode === "grid"
                   ? "bg-white/[0.1] text-white font-medium border border-white/[0.1]"
                   : "text-[#8a94a6] hover:text-white"
@@ -153,13 +159,13 @@ export default function Projects() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex flex-col justify-between rounded-3xl bg-[#0a0a0c]/80 border border-white/[0.08] backdrop-blur-xl p-7 hover:border-emerald-500/30 transition-all duration-300 shadow-xl group"
+                  className="flex flex-col justify-between rounded-3xl bg-[#0a0a0c]/80 border border-white/[0.08] backdrop-blur-xl p-5 sm:p-7 hover:border-emerald-500/30 transition-colors shadow-xl group"
                 >
                   <div>
                     {/* Header tag, status & links */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-medium">
+                    <div className="flex items-start justify-between gap-2.5 mb-3.5 sm:mb-4">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
+                        <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-medium">
                           {getCategoryIcon(project.tag)}
                           <span>{project.tag || "Full-Stack"}</span>
                         </div>
@@ -170,13 +176,13 @@ export default function Projects() {
                         )}
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5 shrink-0">
                         {project.githubUrl && (
                           <a
                             href={project.githubUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] text-slate-400 hover:text-white border border-white/[0.06] transition-colors"
+                            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] text-slate-400 hover:text-white border border-white/[0.06] transition-colors"
                             aria-label="View source code on GitHub"
                           >
                             <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -189,7 +195,7 @@ export default function Projects() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 transition-colors"
+                            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 transition-colors"
                             aria-label="Visit live website"
                           >
                             <ExternalLink size={16} />
@@ -217,9 +223,9 @@ export default function Projects() {
 
                     {/* Project title, subtitle & lead metric */}
                     <Link to={`/projects/${project.id}`} className="block">
-                      <h3 className="font-heading text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors">
+                      <h2 className="font-heading text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors">
                         {project.title}
-                      </h3>
+                      </h2>
                     </Link>
                     {(project.subtitle || project.metrics?.[0]) && (
                       <p className="font-mono text-xs text-slate-400 mt-1 mb-3">
@@ -250,7 +256,7 @@ export default function Projects() {
                   {/* Bottom: Tech Stack & Action buttons */}
                   <div className="pt-4 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex flex-wrap gap-1.5">
-                      {project.techStack.map((tech) => (
+                      {project.techStack.slice(0, 4).map((tech) => (
                         <span
                           key={tech}
                           className="text-xs font-mono px-2.5 py-0.5 rounded-lg bg-white/[0.04] border border-white/[0.06] text-slate-300"
@@ -258,15 +264,28 @@ export default function Projects() {
                           {tech}
                         </span>
                       ))}
+                      {project.techStack.length > 4 && (
+                        <span className="sm:hidden text-xs font-mono px-2 py-0.5 rounded-lg bg-white/[0.04] border border-white/[0.06] text-slate-400">
+                          +{project.techStack.length - 4}
+                        </span>
+                      )}
+                      {project.techStack.slice(4).map((tech) => (
+                        <span
+                          key={tech}
+                          className="hidden sm:inline-flex text-xs font-mono px-2.5 py-0.5 rounded-lg bg-white/[0.04] border border-white/[0.06] text-slate-300"
+                        >
+                          {tech}
+                        </span>
+                      ))}
                     </div>
 
-                    <div className="flex items-center gap-3 self-start sm:self-auto shrink-0">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0">
                       <Link
                         to={`/projects/${project.id}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 hover:text-emerald-400 transition-colors py-1"
+                        className="inline-flex items-center justify-between sm:justify-start gap-1.5 w-full sm:w-auto px-4 py-2.5 sm:px-0 sm:py-1 min-h-[44px] rounded-xl sm:rounded-none bg-white/[0.04] sm:bg-transparent border border-white/[0.08] sm:border-0 text-xs font-mono text-white sm:text-slate-300 hover:text-emerald-400 transition-colors active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                       >
                         <span>Read case study</span>
-                        <ArrowUpRight size={13} className="text-emerald-400" />
+                        <ArrowUpRight size={14} className="text-emerald-400" />
                       </Link>
 
                       {project.liveUrl && (
@@ -274,7 +293,7 @@ export default function Projects() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-all"
+                          className="inline-flex items-center justify-center gap-1 min-h-[44px] px-4 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
                         >
                           <span>Visit live site</span>
                           <ArrowUpRight size={13} />
@@ -290,20 +309,29 @@ export default function Projects() {
       </div>
 
       {/* Bottom CTA Card */}
-      <div className="mt-16 rounded-3xl bg-gradient-to-br from-[#0a0a0c] via-[#0a0a0c] to-emerald-950/20 border border-white/[0.08] p-8 text-center relative overflow-hidden z-10 shadow-2xl">
+      <div className="mt-12 sm:mt-16 rounded-3xl bg-gradient-to-br from-[#0a0a0c] via-[#0a0a0c] to-emerald-950/20 border border-white/[0.08] p-6 sm:p-8 text-center relative overflow-hidden z-10 shadow-2xl">
         <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-2">
           Hiring for a Full-Stack or AI Engineering role?
         </h2>
         <p className="text-[#8a94a6] text-sm max-w-lg mx-auto mb-6">
           Open to full-time engineering roles, backend API contracts, and AI product builds.
         </p>
-        <a
-          href={`mailto:${PERSONAL_INFO.email}`}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-sm shadow-lg shadow-black/40 transition-all active:scale-95"
-        >
-          <span>Email Haleem</span>
-          <ArrowUpRight size={16} />
-        </a>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href={`mailto:${PERSONAL_INFO.email}`}
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-sm shadow-lg shadow-black/40 transition-colors active:scale-95"
+          >
+            <span>Email Haleem</span>
+            <ArrowUpRight size={16} />
+          </a>
+          <Link
+            to="/resume"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-6 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-white font-medium text-sm transition-colors active:scale-95"
+          >
+            <span>Read Resume</span>
+            <ArrowUpRight size={14} className="text-emerald-400" />
+          </Link>
+        </div>
       </div>
     </div>
   );
