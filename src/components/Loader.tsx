@@ -110,7 +110,7 @@ export function WavePhysicsLoader({ theme = 'dark' }: { theme?: 'light' | 'dark'
         ))}
         
         <motion.div
-          className="absolute w-3.5 h-3.5 bg-emerald-400 rounded-full z-10 shadow-[0_0_14px_rgba(52,211,153,0.8)]"
+          className="absolute w-3.5 h-3.5 bg-emerald-400 rounded-full z-10"
           style={{ bottom: 0, left: 0, transformOrigin: 'bottom center' }}
           animate={{
             x: ballX,
@@ -135,7 +135,7 @@ interface LoaderProps {
   onComplete?: () => void;
 }
 
-export default function Loader({ duration = 2000, onComplete }: LoaderProps) {
+export default function Loader({ duration = 600, onComplete }: LoaderProps) {
   const [percentage, setPercentage] = useState<number>(1);
 
   useEffect(() => {
@@ -159,7 +159,7 @@ export default function Loader({ duration = 2000, onComplete }: LoaderProps) {
           if (onComplete) {
             onComplete();
           }
-        }, 300);
+        }, 120);
       }
     };
 
@@ -177,10 +177,12 @@ export default function Loader({ duration = 2000, onComplete }: LoaderProps) {
       exit={{ 
         opacity: 0, 
         scale: 0.98,
-        filter: 'blur(8px)',
-        transition: { duration: 0.7, ease: [0.4, 0, 0.2, 1] } 
+        transition: { duration: 0.25, ease: [0.4, 0, 0.2, 1] } 
       }}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050505] text-white select-none overflow-hidden"
+      onClick={() => onComplete?.()}
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050505] text-white select-none overflow-hidden cursor-pointer"
+      role="status"
+      aria-label="Loading portfolio, tap to skip"
     >
       {/* Background glow effects */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -228,11 +230,22 @@ export default function Loader({ duration = 2000, onComplete }: LoaderProps) {
           {/* Progress Bar */}
           <div className="w-full h-1 bg-slate-900 rounded-full overflow-hidden border border-white/[0.06]">
             <motion.div
-              className="h-full bg-gradient-to-r from-emerald-600 to-teal-400 rounded-full shadow-[0_0_8px_rgba(52,211,153,0.6)]"
+              className="h-full bg-emerald-400 rounded-full"
               style={{ width: `${percentage}%` }}
               transition={{ ease: 'linear' }}
             />
           </div>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onComplete?.();
+            }}
+            className="min-h-[44px] px-4 text-xs font-mono text-slate-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-full"
+          >
+            Tap to skip
+          </button>
         </motion.div>
 
       </div>
