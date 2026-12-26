@@ -14,6 +14,32 @@ import Resume from './pages/Resume';
 import ExperienceTimeline from './components/ExperienceTimeline';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
+import { PROJECTS } from './data/PortfolioData';
+
+// Update document title cleanly on every route change
+function RouteTitle() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    if (pathname === '/projects') {
+      document.title = 'Projects — Haleem Akintayo';
+    } else if (pathname.startsWith('/projects/')) {
+      const id = pathname.replace('/projects/', '').split('/')[0];
+      const match = PROJECTS.find((p) => p.id === id);
+      document.title = match
+        ? `${match.title} — Haleem Akintayo`
+        : 'Projects — Haleem Akintayo';
+    } else if (pathname === '/experience') {
+      document.title = 'Experience — Haleem Akintayo';
+    } else if (pathname === '/resume') {
+      document.title = 'Resume — Haleem Akintayo';
+    } else {
+      document.title = 'Haleem Akintayo — Full-Stack & AI Engineer';
+    }
+  }, [pathname]);
+
+  return null;
+}
 
 // Smooth scroll listener for hash anchor links across routes
 function ScrollToHash() {
@@ -108,6 +134,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Router>
+        <RouteTitle />
         <ScrollToHash />
         <CustomCursor />
         <div className="relative min-h-screen bg-[#050505] text-[#ededed] selection:bg-emerald-500/30 selection:text-emerald-300">
