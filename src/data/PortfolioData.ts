@@ -69,7 +69,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Offline-first voice health guidance PWA (NCS ITDC 2026)",
     featured: true,
     status: "Competition Build",
-    tag: "Healthcare AI",
+    tag: "AI & ML",
     role: "Solo Full-Stack & Voice AI Engineer",
     timeline: "Nov 2026",
     description:
@@ -163,7 +163,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Multi-Department Electronic Medical Records & Revenue System",
     featured: true,
     status: "Commercial Product",
-    tag: "HealthTech",
+    tag: "Full-Stack",
     role: "Full-Stack Engineer (Team Build)",
     timeline: "2026",
     description:
@@ -259,7 +259,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "FraudShield",
     subtitle: "Real-Time Credit-Card Fraud Scoring & Drift Monitor",
     status: "Open Source",
-    tag: "Fintech",
+    tag: "AI & ML",
     role: "Solo ML & Backend Engineer",
     timeline: "Dec 2026",
     description:
@@ -346,7 +346,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Bukka AI",
     subtitle: "WhatsApp AI Ordering Agent for Food Vendors",
     status: "Pilot & Grant-Backed",
-    tag: "AI & Automation",
+    tag: "AI & ML",
     role: "Backend & AI Engineer",
     timeline: "Dec 2025 - Present",
     description:
@@ -407,7 +407,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "CedarMen Collection",
     subtitle: "Production E-Commerce Backend (cedarmen.shop)",
     status: "Production",
-    tag: "E-Commerce",
+    tag: "Full-Stack",
     role: "Full-Stack Engineer",
     timeline: "2025",
     description:
@@ -472,7 +472,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Visaro",
     subtitle: "Fintech & HR Web Platform (visaro.ng)",
     status: "Production",
-    tag: "Commercial",
+    tag: "APIs & Client",
     role: "Full-Stack Developer",
     timeline: "Dec 2025 - Aug 2026",
     description:
@@ -531,7 +531,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "TSA Global Consulting",
     subtitle: "Course Delivery & Enrollment Backend (tsaglobalconsulting.com)",
     status: "Production",
-    tag: "EdTech",
+    tag: "APIs & Client",
     role: "Backend API Engineer",
     timeline: "2025",
     description:
@@ -576,7 +576,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Fan Hub Plus",
     subtitle: "Multi-Category Media & Community Portal (TechWiz 7)",
     status: "Competition Build",
-    tag: "Fandom & Web",
+    tag: "Full-Stack",
     role: "Full-Stack Lead",
     timeline: "TechWiz 7",
     description:
@@ -649,7 +649,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Fundwave",
     subtitle: "Crowdfunding & Payaza Payment Integration (AbkFinhack 2024)",
     status: "Hackathon Build",
-    tag: "Fintech",
+    tag: "Full-Stack",
     role: "Full-Stack Developer",
     timeline: "AbkFinhack 2024",
     description:

@@ -5,20 +5,16 @@ import {
   ArrowLeft, 
   ArrowUpRight, 
   Bot, 
-  TrendingUp, 
-  ShoppingBag, 
-  GraduationCap, 
+  Code2,
   Layers, 
   Briefcase, 
   Calendar, 
   CheckCircle2, 
-  Sparkles,
   ChevronLeft,
   ChevronRight,
   Maximize2,
   X,
   ExternalLink,
-  Activity
 } from 'lucide-react';
 import { PROJECTS } from '../data/PortfolioData';
 import { normalizeScreenshots } from '../lib/utils';
@@ -136,21 +132,13 @@ export default function ProjectDetails() {
 
   const getCategoryIcon = (tag?: string) => {
     switch (tag) {
-      case "Healthcare AI":
-      case "HealthTech":
-        return <Activity size={15} className="text-emerald-400" />;
-      case "AI & Automation":
-        return <Bot size={15} className="text-emerald-400" />;
-      case "Fintech":
-        return <TrendingUp size={15} className="text-emerald-400" />;
-      case "E-Commerce":
-        return <ShoppingBag size={15} className="text-emerald-400" />;
-      case "EdTech":
-        return <GraduationCap size={15} className="text-emerald-400" />;
-      case "Fandom & Web":
-        return <Sparkles size={15} className="text-emerald-400" />;
+      case "AI & ML":
+        return <Bot size={14} className="text-emerald-400 shrink-0" />;
+      case "APIs & Client":
+        return <Code2 size={14} className="text-emerald-400 shrink-0" />;
+      case "Full-Stack":
       default:
-        return <Layers size={15} className="text-emerald-400" />;
+        return <Layers size={14} className="text-emerald-400 shrink-0" />;
     }
   };
 
@@ -209,27 +197,34 @@ export default function ProjectDetails() {
 
       {/* Main Header Banner Card */}
       <div className="relative z-10 rounded-3xl bg-[#0a0a0c]/85 border border-white/[0.08] backdrop-blur-xl p-5 sm:p-8 md:p-12 mb-6 sm:mb-10 shadow-2xl overflow-hidden">
-        <div className="flex flex-wrap items-center gap-2 mb-4">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-medium">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-4 text-xs font-mono">
+          <span className="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
             {getCategoryIcon(project.tag)}
-            <span>{project.tag || "Engineering"}</span>
+            <span>{project.tag || "Full-Stack"}</span>
           </span>
           {project.status && (
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-emerald-300 text-xs font-mono">
-              {project.status}
-            </span>
+            <>
+              <span aria-hidden="true" className="text-slate-600">·</span>
+              <span className="text-slate-300">{project.status}</span>
+            </>
           )}
           {project.timeline && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-slate-300 text-xs font-mono">
-              <Calendar size={13} className="text-emerald-400" />
-              <span>{project.timeline}</span>
-            </span>
+            <>
+              <span aria-hidden="true" className="text-slate-600">·</span>
+              <span className="inline-flex items-center gap-1.5 text-slate-400">
+                <Calendar size={13} className="text-emerald-400" />
+                <span>{project.timeline}</span>
+              </span>
+            </>
           )}
           {project.role && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-slate-300 text-xs font-mono">
-              <Briefcase size={13} className="text-emerald-400" />
-              <span>{project.role}</span>
-            </span>
+            <>
+              <span aria-hidden="true" className="text-slate-600">·</span>
+              <span className="inline-flex items-center gap-1.5 text-slate-400">
+                <Briefcase size={13} className="text-emerald-400" />
+                <span>{project.role}</span>
+              </span>
+            </>
           )}
         </div>
 

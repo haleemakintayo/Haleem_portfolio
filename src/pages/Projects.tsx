@@ -4,21 +4,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ArrowUpRight, 
   Bot, 
+  Code2,
   ExternalLink, 
   Layers, 
-  Sparkles, 
-  TrendingUp, 
-  ShoppingBag, 
-  GraduationCap,
   LayoutGrid,
   Layers3,
-  Activity
 } from 'lucide-react';
 import { PROJECTS, PERSONAL_INFO } from '../data/PortfolioData';
 import type { ProjectItem } from '../types';
 import ProjectsShowcase from '../components/ProjectsShowcase';
 
-const CATEGORIES = ["All", "Healthcare AI", "HealthTech", "AI & Automation", "E-Commerce", "Commercial", "EdTech", "Fandom & Web", "Fintech"] as const;
+const CATEGORIES = ["All", "AI & ML", "Full-Stack", "APIs & Client"] as const;
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -30,99 +26,91 @@ export default function Projects() {
 
   const getCategoryIcon = (tag?: string) => {
     switch (tag) {
-      case "Healthcare AI":
-      case "HealthTech":
-        return <Activity size={15} className="text-emerald-400" />;
-      case "AI & Automation":
-        return <Bot size={15} className="text-emerald-400" />;
-      case "Fintech":
-        return <TrendingUp size={15} className="text-emerald-400" />;
-      case "E-Commerce":
-        return <ShoppingBag size={15} className="text-emerald-400" />;
-      case "EdTech":
-        return <GraduationCap size={15} className="text-emerald-400" />;
-      case "Fandom & Web":
-        return <Sparkles size={15} className="text-emerald-400" />;
+      case "AI & ML":
+        return <Bot size={14} className="text-emerald-400 shrink-0" />;
+      case "APIs & Client":
+        return <Code2 size={14} className="text-emerald-400 shrink-0" />;
+      case "Full-Stack":
       default:
-        return <Layers size={15} className="text-emerald-400" />;
+        return <Layers size={14} className="text-emerald-400 shrink-0" />;
     }
   };
 
   return (
     <div className="relative min-h-[calc(100vh-4rem)] px-4 py-8 sm:py-12 md:px-8 max-w-7xl mx-auto w-full">
       {/* Header section */}
-      <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10 relative z-10">
-        <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3 sm:mb-4">
+      <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 relative z-10">
+        <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
           Selected Works
         </h1>
-        <p className="font-sans text-[#8a94a6] text-sm sm:text-base leading-relaxed">
-          Production backends, client web apps, and AI agents with architecture notes, trade-offs, and outcomes.
+        <p className="font-sans text-[#8a94a6] text-sm sm:text-base leading-relaxed text-balance">
+          Production backends, React apps, and AI systems with trade-offs and outcomes.
         </p>
+      </div>
 
-        {/* Filter controls & View Switcher */}
-        <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3 mt-6 sm:mt-8">
-          {/* Category filter pills: horizontal snap-scroll rail on mobile */}
-          <div className="relative -mx-4 px-4 sm:mx-0 sm:px-0 w-[calc(100%+2rem)] sm:w-auto">
-            <div className="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap sm:justify-center no-scrollbar snap-x snap-mandatory py-1 pr-6 sm:pr-0">
-              {CATEGORIES.map((category) => {
-                const isSelected = selectedCategory === category;
-                const count = category === "All" 
-                  ? PROJECTS.length 
-                  : PROJECTS.filter(p => p.tag === category).length;
+      {/* Single-row Toolbar: Filter tabs (left) + View toggle (right) */}
+      <div className="relative z-10 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-white/[0.06]">
+        {/* Category filter tabs: horizontal snap-scroll rail on mobile */}
+        <div className="relative -mx-4 px-4 sm:mx-0 sm:px-0 w-[calc(100%+2rem)] sm:w-auto">
+          <div className="flex items-center gap-2 overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory py-0.5 pr-6 sm:pr-0">
+            {CATEGORIES.map((category) => {
+              const isSelected = selectedCategory === category;
+              const count = category === "All" 
+                ? PROJECTS.length 
+                : PROJECTS.filter(p => p.tag === category).length;
 
-                return (
-                  <button
-                    key={category}
-                    onClick={() => setSelectedCategory(category)}
-                    className={`shrink-0 snap-start min-h-[44px] px-3.5 py-2 rounded-full text-xs font-mono transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
-                      isSelected
-                        ? "bg-emerald-500 text-black font-semibold shadow-md shadow-black/40"
-                        : "bg-[#0a0a0c]/80 text-[#8a94a6] hover:text-white border border-white/[0.08] hover:border-white/[0.2]"
-                    }`}
-                  >
-                    <span>{category}</span>
-                    <span className={`text-xs px-1.5 py-0.2 rounded-full tabular-nums ${
-                      isSelected ? "bg-black/20 text-black" : "bg-white/[0.06] text-slate-400"
-                    }`}>
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            <div
-              aria-hidden="true"
-              className="sm:hidden pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[#050505] to-transparent"
-            />
+              return (
+                <button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`shrink-0 snap-start min-h-[44px] px-4 py-2 rounded-full text-xs font-mono transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                    isSelected
+                      ? "bg-emerald-500 text-black font-semibold shadow-md shadow-black/40"
+                      : "bg-[#0a0a0c]/80 text-[#8a94a6] hover:text-white border border-white/[0.08] hover:border-white/[0.2]"
+                  }`}
+                >
+                  <span>{category}</span>
+                  <span className={`text-xs px-1.5 py-0.2 rounded-full tabular-nums ${
+                    isSelected ? "bg-black/20 text-black" : "bg-white/[0.06] text-slate-400"
+                  }`}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
+          <div
+            aria-hidden="true"
+            className="sm:hidden pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[#050505] to-transparent"
+          />
+        </div>
 
-          {/* View mode toggle */}
-          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#0a0a0c]/90 border border-white/[0.08] text-xs font-mono sm:ml-2">
-            <button
-              onClick={() => setViewMode("3d")}
-              className={`flex items-center gap-1.5 min-h-[44px] px-3.5 py-1 rounded-full transition-colors ${
-                viewMode === "3d"
-                  ? "bg-white/[0.1] text-white font-medium border border-white/[0.1]"
-                  : "text-[#8a94a6] hover:text-white"
-              }`}
-              aria-label="3D Cover Flow View"
-            >
-              <Layers3 size={13} className={viewMode === "3d" ? "text-emerald-400" : ""} />
-              <span>3D Deck</span>
-            </button>
-            <button
-              onClick={() => setViewMode("grid")}
-              className={`flex items-center gap-1.5 min-h-[44px] px-3.5 py-1 rounded-full transition-colors ${
-                viewMode === "grid"
-                  ? "bg-white/[0.1] text-white font-medium border border-white/[0.1]"
-                  : "text-[#8a94a6] hover:text-white"
-              }`}
-              aria-label="Grid View"
-            >
-              <LayoutGrid size={13} className={viewMode === "grid" ? "text-emerald-400" : ""} />
-              <span>Grid</span>
-            </button>
-          </div>
+        {/* View mode toggle (Grid first since it is default) */}
+        <div className="inline-flex items-center self-start sm:self-auto gap-1 p-1 rounded-full bg-[#0a0a0c]/90 border border-white/[0.08] text-xs font-mono shrink-0">
+          <button
+            onClick={() => setViewMode("grid")}
+            className={`flex items-center gap-1.5 min-h-[44px] px-3.5 py-1 rounded-full transition-colors ${
+              viewMode === "grid"
+                ? "bg-white/[0.1] text-white font-medium border border-white/[0.1]"
+                : "text-[#8a94a6] hover:text-white"
+            }`}
+            aria-label="Grid View"
+          >
+            <LayoutGrid size={13} className={viewMode === "grid" ? "text-emerald-400" : ""} />
+            <span>Grid</span>
+          </button>
+          <button
+            onClick={() => setViewMode("3d")}
+            className={`flex items-center gap-1.5 min-h-[44px] px-3.5 py-1 rounded-full transition-colors ${
+              viewMode === "3d"
+                ? "bg-white/[0.1] text-white font-medium border border-white/[0.1]"
+                : "text-[#8a94a6] hover:text-white"
+            }`}
+            aria-label="3D Cover Flow View"
+          >
+            <Layers3 size={13} className={viewMode === "3d" ? "text-emerald-400" : ""} />
+            <span>3D Deck</span>
+          </button>
         </div>
       </div>
 
@@ -162,17 +150,18 @@ export default function Projects() {
                   className="flex flex-col justify-between rounded-3xl bg-[#0a0a0c]/80 border border-white/[0.08] backdrop-blur-xl p-5 sm:p-7 hover:border-emerald-500/30 transition-colors shadow-xl group"
                 >
                   <div>
-                    {/* Header tag, status & links */}
-                    <div className="flex items-start justify-between gap-2.5 mb-3.5 sm:mb-4">
-                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
-                        <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-medium">
+                    {/* Header category & status meta (plain text, zero double-pill clutter) */}
+                    <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-4 min-h-[44px]">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 text-xs font-mono">
+                        <span className="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
                           {getCategoryIcon(project.tag)}
                           <span>{project.tag || "Full-Stack"}</span>
-                        </div>
+                        </span>
                         {project.status && (
-                          <span className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-slate-300 text-xs font-mono">
-                            {project.status}
-                          </span>
+                          <>
+                            <span aria-hidden="true" className="text-slate-600">·</span>
+                            <span className="text-slate-400">{project.status}</span>
+                          </>
                         )}
                       </div>
 

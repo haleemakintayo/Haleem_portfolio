@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Bot, TrendingUp, ShoppingBag, GraduationCap, Layers, ArrowUpRight, Terminal, Sparkles, Activity } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Bot, Code2, Layers, ArrowUpRight, Terminal } from 'lucide-react';
 import { PROJECTS } from '../data/PortfolioData';
 import type { ProjectItem } from '../types';
 import { normalizeScreenshots } from '../lib/utils';
@@ -90,21 +90,13 @@ export default function ProjectsShowcase({ projects = PROJECTS }: ProjectsShowca
 
   const getCategoryIcon = (tag?: string) => {
     switch (tag) {
-      case 'Healthcare AI':
-      case 'HealthTech':
-        return <Activity size={14} className="text-emerald-400" />;
-      case 'AI & Automation':
-        return <Bot size={14} className="text-emerald-400" />;
-      case 'Fintech':
-        return <TrendingUp size={14} className="text-emerald-400" />;
-      case 'E-Commerce':
-        return <ShoppingBag size={14} className="text-emerald-400" />;
-      case 'EdTech':
-        return <GraduationCap size={14} className="text-emerald-400" />;
-      case 'Fandom & Web':
-        return <Sparkles size={14} className="text-emerald-400" />;
+      case 'AI & ML':
+        return <Bot size={14} className="text-emerald-400 shrink-0" />;
+      case 'APIs & Client':
+        return <Code2 size={14} className="text-emerald-400 shrink-0" />;
+      case 'Full-Stack':
       default:
-        return <Layers size={14} className="text-emerald-400" />;
+        return <Layers size={14} className="text-emerald-400 shrink-0" />;
     }
   };
 
@@ -322,12 +314,13 @@ export default function ProjectsShowcase({ projects = PROJECTS }: ProjectsShowca
               transition={{ duration: 0.15, ease: 'easeOut' }}
               className="bg-[#0a0a0c]/80 border border-white/[0.08] rounded-2xl p-5 sm:p-8 backdrop-blur-xl shadow-xl relative overflow-hidden text-left"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 bg-white/[0.04] border border-white/[0.08] text-emerald-400 text-xs font-mono rounded-full font-medium">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-3 text-xs font-mono">
+                <span className="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
                   {getCategoryIcon(activeProject.tag)}
-                  <span>{activeProject.tag || 'Engineering'}</span>
-                </div>
-                <span className="text-xs font-mono text-slate-400">
+                  <span>{activeProject.tag || 'Full-Stack'}</span>
+                </span>
+                <span aria-hidden="true" className="text-slate-600">·</span>
+                <span className="text-slate-400">
                   {activeProject.status || 'Case Study'}
                 </span>
               </div>
