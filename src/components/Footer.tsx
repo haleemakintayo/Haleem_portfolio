@@ -83,13 +83,7 @@ export default function Footer() {
 
       <div className="max-w-6xl mx-auto mt-10 pt-6 border-t border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-400 text-center sm:text-left">
         <div>© {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights reserved.</div>
-        <div className="flex flex-wrap items-center justify-center gap-x-1 gap-y-0.5 text-slate-400">
-          <span>Built with</span>
-          <span className="text-emerald-400">React</span><span>,</span>
-          <span className="text-emerald-400">Tailwind</span>
-          <span>&amp;</span>
-          <span className="text-emerald-400">Framer Motion</span>
-        </div>
+
       </div>
     </footer>
   );
