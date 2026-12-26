@@ -19,24 +19,12 @@ export default function BentoHero() {
         {/* LEFT: Intro Bio Card (Spans 7 cols on desktop) */}
         <div className="lg:col-span-7 rounded-3xl bg-gradient-to-br from-[#0e0e12]/90 via-[#0a0a0c]/85 to-[#06140e]/40 border border-white/[0.08] backdrop-blur-xl p-6 sm:p-8 lg:p-12 flex flex-col justify-between relative overflow-hidden shadow-2xl">
           <div>
-            {/* Desktop status indicator */}
-            <div className="hidden lg:inline-flex items-center gap-2 mb-5 text-xs font-mono text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              <span>Open to Full-Stack &amp; AI Engineering roles</span>
-            </div>
-
             <h1 className="font-heading text-[28px] sm:text-4xl lg:text-[44px] font-bold text-white tracking-tight leading-[1.14]">
               Full-Stack &amp; AI Engineer building production backends, React apps, and AI systems.
             </h1>
 
             <p className="mt-4 sm:mt-6 text-[#8a94a6] text-sm sm:text-base leading-relaxed max-w-xl text-pretty">
               I'm Akintayo Haleem. Over the past 3 years, I've built Python backends, React applications, and AI workflows across e-commerce, fintech, and healthcare.
-            </p>
-
-            {/* Subtle mobile availability line tucked cleanly beneath bio */}
-            <p className="lg:hidden mt-4 inline-flex items-center gap-2 text-xs font-sans text-slate-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
-              <span>Open to Full-Stack &amp; AI roles</span>
             </p>
           </div>
 

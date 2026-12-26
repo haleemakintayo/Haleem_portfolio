@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Home, FolderKanban, Briefcase, FileText } from 'lucide-react';
@@ -13,40 +12,20 @@ interface DockItem {
 const DOCK_ITEMS: DockItem[] = [
   { id: 'home', label: 'Home', to: '/', icon: Home },
   { id: 'projects', label: 'Projects', to: '/projects', icon: FolderKanban },
-  { id: 'experience', label: 'Work', to: '/#experience', icon: Briefcase },
+  { id: 'experience', label: 'Experience', to: '/experience', icon: Briefcase },
   { id: 'resume', label: 'Resume', to: '/resume', icon: FileText },
 ];
 
 export default function MobileBottomNav() {
   const location = useLocation();
-  const [inExperienceSection, setInExperienceSection] = useState(false);
-
-  useEffect(() => {
-    if (location.pathname !== '/') {
-      setInExperienceSection(false);
-      return;
-    }
-
-    const experienceEl = document.getElementById('experience');
-    if (!experienceEl) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        setInExperienceSection(Boolean(entry?.isIntersecting));
-      },
-      { rootMargin: '-30% 0px -45% 0px', threshold: 0 }
-    );
-
-    observer.observe(experienceEl);
-    return () => observer.disconnect();
-  }, [location.pathname]);
 
   const getActiveId = (): DockItem['id'] => {
     if (location.pathname.startsWith('/projects')) return 'projects';
     if (location.pathname === '/resume') return 'resume';
-    if (location.pathname === '/experience') return 'experience';
-    if (location.pathname === '/' && (location.hash === '#experience' || inExperienceSection)) {
+    if (
+      location.pathname === '/experience' ||
+      (location.pathname === '/' && location.hash === '#experience')
+    ) {
       return 'experience';
     }
     return 'home';
@@ -55,7 +34,7 @@ export default function MobileBottomNav() {
   const activeId = getActiveId();
 
   const handleItemClick = (item: DockItem) => {
-    if (item.id === 'home' && location.pathname === '/') {
+    if (location.pathname === item.to && !location.hash) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -63,10 +42,10 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="mobile-bottom-dock md:hidden fixed inset-x-3 z-50 mx-auto max-w-md pointer-events-none"
-      style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+      className="mobile-bottom-dock md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-white/[0.08] bg-[#050505]/92 backdrop-blur-xl"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
-      <div className="pointer-events-auto grid grid-cols-4 gap-1 p-1.5 rounded-2xl bg-[#0a0a0c]/92 border border-white/[0.12] backdrop-blur-xl shadow-2xl shadow-black/80">
+      <div className="mx-auto max-w-lg grid grid-cols-4">
         {DOCK_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = activeId === item.id;
@@ -77,19 +56,23 @@ export default function MobileBottomNav() {
               to={item.to}
               onClick={() => handleItemClick(item)}
               aria-current={active ? 'page' : undefined}
-              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[48px] rounded-xl text-xs font-medium transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
-                active ? 'text-emerald-300' : 'text-slate-400 hover:text-white'
+              className={`relative flex flex-col items-center justify-center gap-1 min-h-[56px] px-1 text-xs transition-colors active:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-400 ${
+                active ? 'text-white font-semibold' : 'text-slate-400 hover:text-slate-200 font-medium'
               }`}
             >
               {active && (
                 <motion.span
-                  layoutId="mobile-nav-active-pill"
+                  layoutId="mobile-tab-indicator"
                   transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  className="absolute inset-0 rounded-xl bg-emerald-500/15 border border-emerald-500/25 -z-10"
+                  className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] w-10 rounded-full bg-emerald-400"
                 />
               )}
-              <Icon size={18} strokeWidth={active ? 2.2 : 1.8} />
-              <span className="leading-none">{item.label}</span>
+              <Icon
+                size={19}
+                strokeWidth={active ? 2.2 : 1.75}
+                className={active ? 'text-emerald-400' : 'text-current'}
+              />
+              <span className="leading-none whitespace-nowrap">{item.label}</span>
             </Link>
           );
         })}

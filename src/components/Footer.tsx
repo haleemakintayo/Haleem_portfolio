@@ -4,7 +4,7 @@ import { PERSONAL_INFO } from '../data/PortfolioData';
 
 export default function Footer() {
   return (
-    <footer id="contact" className="w-full border-t border-white/[0.06] bg-[#050505]/90 pt-14 pb-28 md:py-16 px-4 md:px-8 mt-14 md:mt-20 relative z-10">
+    <footer id="contact" className="w-full border-t border-white/[0.06] bg-[#050505]/90 pt-14 pb-24 md:py-16 px-4 md:px-8 mt-14 md:mt-20 relative z-10">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
         
         {/* Left: Branding & Tagline */}
