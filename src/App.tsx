@@ -22,19 +22,19 @@ function RouteTitle() {
 
   useEffect(() => {
     if (pathname === '/projects') {
-      document.title = 'Projects — Haleem Akintayo';
+      document.title = 'Projects | Haleem Akintayo';
     } else if (pathname.startsWith('/projects/')) {
       const id = pathname.replace('/projects/', '').split('/')[0];
       const match = PROJECTS.find((p) => p.id === id);
       document.title = match
-        ? `${match.title} — Haleem Akintayo`
-        : 'Projects — Haleem Akintayo';
+        ? `${match.title} | Haleem Akintayo`
+        : 'Projects | Haleem Akintayo';
     } else if (pathname === '/experience') {
-      document.title = 'Experience — Haleem Akintayo';
+      document.title = 'Experience | Haleem Akintayo';
     } else if (pathname === '/resume') {
-      document.title = 'Resume — Haleem Akintayo';
+      document.title = 'Resume | Haleem Akintayo';
     } else {
-      document.title = 'Haleem Akintayo — Full-Stack & AI Engineer';
+      document.title = 'Haleem Akintayo | Full-Stack & AI Engineer';
     }
   }, [pathname]);
 
